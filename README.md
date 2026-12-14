@@ -6,6 +6,10 @@ with DLSS frame generation, plus a one-command setup.
 **Experimental.** NVIDIA does not support Frame Warp and frame generation together. This is a local build, not
 an official VODKA release, and the VODKA authors have nothing to do with it.
 
+> **Whiskey:** the Whiskey repository has been taken down. `whiskey-fw.exe` (build 16, for Whiskey v0.1.2) is
+> still here for anyone who already has Whiskey v0.1.2, but it gets no updates for now. I'll add an update once
+> Whiskey is merged into Tequila 0.3.0.
+
 ## Setup
 
 You need your own dump of the game and an NVIDIA RTX card. In PowerShell:
@@ -74,9 +78,23 @@ Five changes to `crates/larp-gpu`, all in `patches/vodka-v0.7.0-framewarp-fg.pat
 Build it yourself: check out VODKA `v0.7.0`, `git am` the patch, then build as VODKA's
 `scripts/build-release.ps1` does.
 
+## Build 21: VODKA v0.7.3
+
+The current release, [`v0.7.3-fw21`](https://github.com/tomk134/vodka-fw/releases/tag/v0.7.3-fw21):
+`vodka-fw.exe` for VODKA v0.7.3. It is build 12 (below) moved to the v0.7.3 source, so it has what VODKA
+v0.7.2 and v0.7.3 changed (direct shader bindings, the RTX 40 dark tile fix, streaming and pacing work) with
+Reflex 2 Frame Warp under frame generation, draw ahead, the truekeys option, 6x frame generation and the F10
+settings. It reads VODKA v0.7.3's own `shader-replace` files, so it needs the v0.7.3 package. **It builds
+clean, its 58 unit tests pass and it starts as far as the menu on one PC (RTX 5070 Ti); it has not been played
+through yet.** The first start on v0.7.2 or later prepares the shaders again: run Prepare Shaders in the
+launcher first, or allow extra time.
+
+Source: `patches/vodka-v0.7.3-framewarp.patch`, the whole change as one diff for VODKA tag `v0.7.3`
+(`git apply`). Whiskey stays on build 16 (see the note at the top).
+
 ## Build 16: Whiskey v0.1.2
 
-The current release, [`v0.7.1-fw16`](https://github.com/tomk134/vodka-fw/releases/tag/v0.7.1-fw16):
+The release before it, [`v0.7.1-fw16`](https://github.com/tomk134/vodka-fw/releases/tag/v0.7.1-fw16):
 `whiskey-fw.exe` build 16 for [Whiskey](https://github.com/nerofrizzy/Whiskey) v0.1.2, with `vodka-fw.exe`
 build 12 for VODKA v0.7.1 unchanged. Build 16 is build 11 moved to the Whiskey v0.1.2 source (which is on the
 VODKA v0.7.1 foundation), plus an opt-in, experimental rain fix (`LARP_RAIN_FIX=1` with `LARP_WEATHER_FIX=1`,
